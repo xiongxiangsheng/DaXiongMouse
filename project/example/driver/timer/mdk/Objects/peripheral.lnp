@@ -1,0 +1,27 @@
+--cpu Cortex-M0
+".\objects\startup_xinc.o"
+".\objects\system_xinc.o"
+".\objects\system_it_xinc.o"
+".\objects\main.o"
+".\objects\timer.o"
+".\objects\ringbuffer.o"
+".\objects\xc_drv_adc.o"
+".\objects\xc_drv_aotimer.o"
+".\objects\xc_drv_calib.o"
+".\objects\xc_drv_clock.o"
+".\objects\xc_drv_fmc_spi.o"
+".\objects\xc_drv_gpio.o"
+".\objects\xc_drv_i2c.o"
+".\objects\xc_drv_pwm.o"
+".\objects\xc_drv_pwr.o"
+".\objects\xc_drv_rtc.o"
+".\objects\xc_drv_spi.o"
+".\objects\xc_drv_sw_i2c.o"
+".\objects\xc_drv_systick.o"
+".\objects\xc_drv_timer.o"
+".\objects\xc_drv_uart.o"
+".\objects\xc_drv_wdt.o"
+--strict --scatter ".\Linker\cpu_xip.scat"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\Listings\peripheral.map" -o .\Objects\peripheral.axf

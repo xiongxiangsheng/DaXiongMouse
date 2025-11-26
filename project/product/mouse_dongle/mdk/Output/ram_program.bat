@@ -1,0 +1,1 @@
+.\Tools\Xincboot_tool.exe .\Output\0_ram.bin .\Output\1_ram_download.bin 0 0 0 0 1

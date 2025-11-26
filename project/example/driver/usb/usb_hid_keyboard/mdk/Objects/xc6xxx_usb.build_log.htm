@@ -1,0 +1,92 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ¦ÌVision V5.34.0.0
+Copyright (C) 2021 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: abc Administrator, wert, LIC=LSNXV-PGRV8-KPXZY-IN1LQ-1YVSD-MDVKK
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.34.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 7 (build 960)
+Assembler:       Armasm.exe V5.06 update 7 (build 960)
+Linker/Locator:  ArmLink.exe V5.06 update 7 (build 960)
+Library Manager: ArmAr.exe V5.06 update 7 (build 960)
+Hex Converter:   FromElf.exe V5.06 update 7 (build 960)
+CPU DLL:         SARMCM3.DLL V5.34.0.0
+Dialog DLL:      DARMCM1.DLL V1.19.4.0
+Target DLL:      UL2CM3.DLL V1.163.9.0
+Dialog DLL:      TARMCM1.DLL V1.14.3.0
+ 
+<h2>Project:</h2>
+D:\XinChip\TechData\tree_mouse_v2.1_beiying\project\example\driver\usb\usb_hid_keyboard\mdk\XC6xx_USB_HID.uvprojx
+Project File Date:  08/13/2025
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 7 (build 960)', folder: 'C:\Keil_v5\ARM\ARMCC\Bin'
+Rebuild target 'usb_hid_keboard'
+assembling startup_xinc.s...
+compiling ringbuffer.c...
+compiling usb_device.c...
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\USB_DEVICE\App\hid\usb_device.h(36): error:  #5: cannot open source input file "usbd_def.h": No such file or directory
+  #include "usbd_def.h"
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\USB_DEVICE\App\hid\usb_device.c: 0 warnings, 1 error
+compiling usbd_desc.c...
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\USB_DEVICE\App\hid\usbd_desc.h(34): error:  #5: cannot open source input file "usbd_def.h": No such file or directory
+   #include "usbd_def.h"
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\USB_DEVICE\App\hid\usbd_desc.c: 0 warnings, 1 error
+compiling usbd_core.c...
+"no source": Error:  #5: cannot open source input file "..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\Middleware\Library\Core\usbd_core.c": No such file or directory
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\Middleware\Library\Core\usbd_core.c: 0 warnings, 1 error
+compiling usbd_ctlreq.c...
+"no source": Error:  #5: cannot open source input file "..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\Middleware\Library\Core\usbd_ctlreq.c": No such file or directory
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\Middleware\Library\Core\usbd_ctlreq.c: 0 warnings, 1 error
+compiling usbd_hid.c...
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\Middlewares\Library\Class\HID_COMPOS\Src\usbd_hid.c(49): error:  #5: cannot open source input file "usbd_hid.h": No such file or directory
+  #include "usbd_hid.h"
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\Middlewares\Library\Class\HID_COMPOS\Src\usbd_hid.c: 0 warnings, 1 error
+compiling usbd_ioreq.c...
+"no source": Error:  #5: cannot open source input file "..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\Middleware\Library\Core\usbd_ioreq.c": No such file or directory
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\Middleware\Library\Core\usbd_ioreq.c: 0 warnings, 1 error
+compiling usbd_conf.c...
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\USB_DEVICE\Target\msc\usbd_conf.c(29): error:  #5: cannot open source input file "usbd_core.h": No such file or directory
+  #include "usbd_core.h"
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\USB_DEVICE\Target\msc\usbd_conf.c: 0 warnings, 1 error
+compiling main.c...
+..\app\src\main.c(29): error:  #5: cannot open source input file "usbd_core.h": No such file or directory
+  #include "usbd_core.h"
+..\app\src\main.c: 0 warnings, 1 error
+compiling xc_hal_pcd_np.c...
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\usb_driver\xc_hal_pcd_np.c(68): error:  #5: cannot open source input file "usbd_def.h": No such file or directory
+  #include "usbd_def.h"
+..\..\..\..\..\..\component\xc6xx_drivers\Drivers\USB\usb_driver\xc_hal_pcd_np.c: 0 warnings, 1 error
+compiling xc_hal_usb.c...
+compiling system_it_xinc.c...
+compiling system_xinc.c...
+compiling xc_drv_uart.c...
+compiling xc_drv_clock.c...
+compiling xc_drv_pwr.c...
+compiling xc_drv_gpio.c...
+compiling xc_drv_adc.c...
+compiling xc_drv_systick.c...
+compiling xc_hal_ll_usb_np.c...
+".\Objects\xc6xxx_usb.axf" - 9 Error(s), 0 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.7.0.pack
+                ARM.CMSIS.5.7.0
+                CMSIS (Cortex Microcontroller Software Interface Standard)
+
+<h2>Collection of Component include folders:</h2>
+  C:\Users\Administrator\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\Device\ARM\ARMCM0\Include
+
+<h2>Collection of Component Files used:</h2>
+Target not created.
+Build Time Elapsed:  00:00:01
+</pre>
+</body>
+</html>

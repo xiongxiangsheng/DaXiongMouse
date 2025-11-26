@@ -1,0 +1,1 @@
+copy .\ota_app.bin ..\..\ble_peripheral\mdk

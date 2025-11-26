@@ -1,0 +1,176 @@
+/**
+ * Copyright (c) 2022 - 2025, XinChip
+ *
+ * All rights reserved.
+ *
+ * Author :sean cheng
+ *
+ */
+/**@file
+ *
+ * @defgroup app_fifo FIFO implementation
+ * @{
+ * @ingroup app_common
+ *
+ * @brief FIFO implementation.
+ */
+
+#ifndef APP_FIFO_H__
+#define APP_FIFO_H__
+
+#include <stdint.h>
+#include <stdlib.h>
+#include "xc66xx.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define IS_POWER_OF_TWO(A) ( ((A) != 0) && ((((A) - 1) & (A)) == 0) )
+
+#define FIFO_LENGTH() fifo_length(p_fifo)  /**< Macro for calculating the FIFO length. */
+
+#define FIFO_SUCCESS                           ( 0)  ///< Successful command
+#define FIFO_ERROR_SVC_HANDLER_MISSING         ( 1)  ///< SVC handler is missing
+#define FIFO_ERROR_SOFTDEVICE_NOT_ENABLED      ( 2)  ///< SoftDevice has not been enabled
+#define FIFO_ERROR_INTERNAL                    ( 3)  ///< Internal Error
+#define FIFO_ERROR_NO_MEM                      ( 4)  ///< No Memory for operation
+#define FIFO_ERROR_NOT_FOUND                   ( 5)  ///< Not found
+#define FIFO_ERROR_NOT_SUPPORTED               ( 6)  ///< Not supported
+#define FIFO_ERROR_INVALID_PARAM               ( 7)  ///< Invalid Parameter
+#define FIFO_ERROR_INVALID_STATE               ( 8)  ///< Invalid state, operation disallowed in this state
+#define FIFO_ERROR_INVALID_LENGTH              ( 9)  ///< Invalid Length
+#define FIFO_ERROR_INVALID_FLAGS               ( 10) ///< Invalid Flags
+#define FIFO_ERROR_INVALID_DATA                ( 11) ///< Invalid Data
+#define FIFO_ERROR_DATA_SIZE                   ( 12) ///< Invalid Data size
+#define FIFO_ERROR_TIMEOUT                     ( 13) ///< Operation timed out
+#define FIFO_ERROR_NULL                        ( 14) ///< Null Pointer
+#define FIFO_ERROR_FORBIDDEN                   ( 15) ///< Forbidden Operation
+#define FIFO_ERROR_INVALID_ADDR                ( 16) ///< Bad Memory Address
+#define FIFO_ERROR_BUSY                        ( 17) ///< Busy
+#define FIFO_ERROR_CONN_COUNT                  ( 18) ///< Maximum connection count exceeded.
+#define FIFO_ERROR_RESOURCES                   ( 19) ///< Not enough resources for operation
+
+/**@brief   A FIFO instance structure.
+ * @details Keeps track of which bytes to read and write next.
+ *          Also, it keeps the information about which memory is allocated for the buffer
+ *          and its size. This structure must be initialized by app_fifo_init() before use.
+ */
+typedef struct
+{
+    uint8_t *          p_buf;           /**< Pointer to FIFO buffer memory.                      */
+    uint16_t           buf_size_mask;   /**< Read/write index mask. Also used for size checking. */
+    volatile uint32_t  read_pos;        /**< Next read position in the FIFO buffer.              */
+    volatile uint32_t  write_pos;       /**< Next write position in the FIFO buffer.             */
+} app_fifo_t;
+
+/**@brief Function for initializing the FIFO.
+ *
+ * @param[out] p_fifo   FIFO object.
+ * @param[in]  p_buf    FIFO buffer for storing data. The buffer size must be a power of two.
+ * @param[in]  buf_size Size of the FIFO buffer provided. This size must be a power of two.
+ *
+ * @retval     XINC_SUCCESS              If initialization was successful.
+ * @retval     XINC_ERROR_NULL           If a NULL pointer is provided as buffer.
+ * @retval     XINC_ERROR_INVALID_LENGTH If size of buffer provided is not a power of two.
+ */
+uint32_t app_fifo_init(app_fifo_t * p_fifo, uint8_t * p_buf, uint16_t buf_size);
+
+/**@brief Function for adding an element to the FIFO.
+ *
+ * @param[in]  p_fifo   Pointer to the FIFO.
+ * @param[in]  byte     Data byte to add to the FIFO.
+ *
+ * @retval     XINC_SUCCESS              If an element has been successfully added to the FIFO.
+ * @retval     XINC_ERROR_NO_MEM         If the FIFO is full.
+ */
+uint32_t app_fifo_put(app_fifo_t * p_fifo, uint8_t byte);
+
+/**@brief Function for getting the next element from the FIFO.
+ *
+ * @param[in]  p_fifo   Pointer to the FIFO.
+ * @param[out] p_byte   Byte fetched from the FIFO.
+ *
+ * @retval     XINC_SUCCESS              If an element was returned.
+ * @retval     XINC_ERROR_NOT_FOUND      If there are no more elements in the queue.
+ */
+uint32_t app_fifo_get(app_fifo_t * p_fifo, uint8_t * p_byte);
+
+/**@brief Function for looking at an element in the FIFO, without consuming it.
+ *
+ * @param[in]  p_fifo   Pointer to the FIFO.
+ * @param[in]  index    Which element to look at. The lower the index, the earlier it was put.
+ * @param[out] p_byte   Byte fetched from the FIFO.
+ *
+ * @retval     XINC_SUCCESS              If an element was returned.
+ * @retval     XINC_ERROR_NOT_FOUND      If there are no more elements in the queue, or the index was
+ *                                      too large.
+ */
+uint32_t app_fifo_peek(app_fifo_t * p_fifo, uint16_t index, uint8_t * p_byte);
+
+/**@brief Function for flushing the FIFO.
+ *
+ * @param[in]  p_fifo   Pointer to the FIFO.
+ *
+ * @retval     XINC_SUCCESS              If the FIFO was flushed successfully.
+ */
+uint32_t app_fifo_flush(app_fifo_t * p_fifo);
+
+/**@brief Function for reading bytes from the FIFO.
+ *
+ * This function can also be used to get the number of bytes in the FIFO.
+ *
+ * @param[in]    p_fifo        Pointer to the FIFO. Must not be NULL.
+ * @param[out]   p_byte_array  Memory pointer where the read bytes are fetched from the FIFO.
+ *                             Can be NULL. If NULL, the number of bytes that can be read in the FIFO
+ *                             are returned in the p_size parameter.
+ * @param[inout] p_size        Address to memory indicating the maximum number of bytes to be read.
+ *                             The provided memory is overwritten with the actual number of bytes
+ *                             read if the procedure was successful. This field must not be NULL.
+ *                             If p_byte_array is set to NULL by the application, this parameter
+ *                             returns the number of bytes in the FIFO.
+ *
+ * @retval     XINC_SUCCESS          If the procedure is successful. The actual number of bytes read might
+ *                                  be less than the requested maximum, depending on how many elements exist
+ *                                  in the FIFO. Even if less bytes are returned, the procedure is considered
+ *                                  successful.
+ * @retval     XINC_ERROR_NULL       If a NULL parameter was passed for a parameter that must not
+ *                                  be NULL.
+ * @retval     XINC_ERROR_NOT_FOUND  If the FIFO is empty.
+ */
+uint32_t app_fifo_read(app_fifo_t * p_fifo, uint8_t * p_byte_array, uint32_t * p_size);
+
+/**@brief Function for writing bytes to the FIFO.
+ *
+ * This function can also be used to get the available size on the FIFO.
+ *
+ * @param[in]  p_fifo       Pointer to the FIFO. Must not be NULL.
+ * @param[in]  p_byte_array Memory pointer containing the bytes to be written to the FIFO.
+ *                          Can be NULL. If NULL, this function returns the number of bytes
+ *                          that can be written to the FIFO.
+ * @param[inout] p_size     Address to memory indicating the maximum number of bytes to be written.
+ *                          The provided memory is overwritten with the number of bytes that were actually
+ *                          written if the procedure is successful. This field must not be NULL.
+ *                          If p_byte_array is set to NULL by the application, this parameter
+ *                          returns the number of bytes available in the FIFO.
+ *
+ * @retval     XINC_SUCCESS       If the procedure is successful. The actual number of bytes written might
+ *                               be less than the requested maximum, depending on how much room there is in
+ *                               the FIFO. Even if less bytes are written, the procedure is considered
+ *                               successful. If the write was partial, the application should use
+ *                               subsequent calls to attempt writing the data again.
+ * @retval     XINC_ERROR_NULL    If a NULL parameter was passed for a parameter that must not
+ *                               be NULL.
+ * @retval     XINC_ERROR_NO_MEM  If the FIFO is full.
+ *
+ */
+uint32_t app_fifo_write(app_fifo_t * p_fifo, uint8_t const * p_byte_array, uint32_t * p_size);
+
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // APP_FIFO_H__
+
+/** @} */
